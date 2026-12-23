@@ -1,0 +1,393 @@
+---
+import '../styles/site-final.css';
+import { navigation, site } from '../data/site';
+
+const mapUrl = `https://www.google.com/maps?q=${site.coordinates.lat},${site.coordinates.lng}&z=17&output=embed`;
+const whatsappUrl = site.whatsapp
+  ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi, I'd like to know more about The Mantapa.")}`
+  : '';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#3d342f" />
+    <meta name="color-scheme" content="light" />
+    <title>The Mantapa Cafe, Kaggadasapura | Lights, Beats & Coffee in Bengaluru</title>
+    <meta name="description" content="The Mantapa is a cafe in Kaggadasapura, Bengaluru, shaped by friendship, travel and Indian architectural heritage. Coffee, chai and ice cream with lights and beats." />
+    <meta name="keywords" content="The Mantapa, Mantapa Bengaluru, Mantapa Cafe, cafe in Kaggadasapura, coffee in Kaggadasapura, chai Bengaluru, ice cream Bengaluru, lights beats cafe, cafe near KR Puram, Kallu Mantapa" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta property="og:title" content="The Mantapa Cafe | A friendship, a journey, a dream" />
+    <meta property="og:description" content="A cafe in Kaggadasapura shaped by friendship, travel and architectural inspiration." />
+    <meta property="og:type" content="business.business" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="The Mantapa" />
+    <meta property="og:image" content={site.shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="The Mantapa logo with its pavilion mark and Lights, Beats, Cafe tagline" />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="1080" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="The Mantapa Cafe | Bengaluru" />
+    <meta name="twitter:description" content="A journey, a friendship and a dream brought to life in Kaggadasapura." />
+    <meta name="twitter:image" content={site.shareImage} />
+    <meta name="twitter:image:alt" content="The Mantapa logo with its pavilion mark and Lights, Beats, Cafe tagline" />
+    <link rel="icon" href="/assets/the-mantapa-favicon.png" type="image/png" sizes="256x256" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': ['CafeOrCoffeeShop', 'LocalBusiness'],
+      name: site.name,
+      alternateName: 'The Mantapa Cafe',
+      slogan: 'Lights, Beats, Cafe',
+      description: 'A cafe in Kaggadasapura, Bengaluru shaped by friendship, travel and inspiration from traditional Indian architecture.',
+      image: site.shareImage,
+      logo: site.logo,
+      hasMap: site.googleMaps,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: site.city,
+        addressRegion: site.state,
+        addressCountry: 'IN'
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: site.coordinates.lat,
+        longitude: site.coordinates.lng
+      },
+      sameAs: [site.instagram]
+    })}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <div class="nav-shell">
+        <a class="brand brand-lockup" href="/" aria-label="The Mantapa, home"><img src={site.logo} alt="" width="34" height="34" /><span class="brand-name">The Mantapa</span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <a class="header-action" href="#visit">Visit Us</a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu>Menu</button>
+      </div>
+    </header>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-mobile-nav>
+      {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href="#visit">Visit Us</a>
+    </nav>
+
+    <main id="main">
+      <section class="hero" id="mantapa" aria-labelledby="hero-title">
+        <picture class="hero-media">
+          <img src="/media/optimized/photo-04.jpg" alt="The open courtyard and architectural entrance at The Mantapa" width="1350" height="1800" fetchpriority="high" />
+        </picture>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <p class="hero-kicker">Lights · Beats · Cafe</p>
+            <h1 id="hero-title"><span>The</span><span>Mantapa</span></h1>
+          </div>
+        </div>
+        <div class="hero-place">12.980458° N · 77.679157° E</div>
+      </section>
+
+      <section class="story" id="story" aria-labelledby="story-title">
+        <div class="story-grid">
+          <figure class="story-media">
+            <img src="/media/kallu-mantapa.jpg" alt="The stone pavilion at Kallu Mantapa overlooking the landscape" loading="lazy" />
+          </figure>
+          <div class="story-copy">
+            <p class="eyebrow story-index">Our Story</p>
+            <h2 id="story-title">A journey.<br />A friendship.<br />A dream.</h2>
+            <p class="story-lead">The Mantapa began as a conversation<br class="story-lead-break" /> between two friends, inspired during<br class="story-lead-break" /> a journey to Kallu Mantapa.</p>
+          </div>
+          <div class="story-details">
+            <p>They saw in its architecture something that felt unhurried and deeply human. The proportions, the character and the quiet sense of gathering stayed with them. Together, they imagined creating a contemporary cafe that carried that feeling forward.</p>
+            <p>Bringing the idea to life took months of planning, endless discussions and patient work. There were decisions to make, details to return to and moments that asked for perseverance. Slowly, those conversations became a place.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="making" id="making" aria-labelledby="making-title">
+        <div class="making-grid">
+          <div class="making-copy">
+            <p class="eyebrow">The Making</p>
+            <h2 id="making-title">From a shared idea<br />to a physical place.</h2>
+            <div class="making-quote">
+              <p>Plans became drawings.</p>
+              <p>Drawings became decisions.</p>
+              <p>Decisions became The Mantapa.</p>
+            </div>
+            <p class="making-note">The making was shaped by long discussions, dedication and trust. Every detail carries the patience of turning a shared idea into a place people can enter.</p>
+          </div>
+          <figure class="making-media">
+            <img src="/media/making-exterior.jpg" alt="The Mantapa exterior illuminated at night" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="gallery-editorial" id="gallery" aria-labelledby="gallery-title">
+        <div class="gallery-editorial-head">
+          <p class="eyebrow">The Gallery</p>
+          <h2 id="gallery-title">The space, observed.</h2>
+          <p class="gallery-description">Films and photographs from everyday moments at The Mantapa.</p>
+        </div>
+        <div class="gallery-slideshow" data-slideshow tabindex="0" aria-label="The Mantapa gallery slideshow">
+          <figure class="gallery-slide gallery-photo-slide is-prev" aria-hidden="true">
+            <img src="/media/optimized/photo-01.jpg" alt="The drinks served at The Mantapa" loading="lazy" />
+            <figcaption>The drinks</figcaption>
+          </figure>
+          <figure class="gallery-slide gallery-video-slide is-active" aria-hidden="false">
+            <video muted playsinline preload="metadata" poster="/media/frames/video-01.mp4.png" aria-label="Coffee being prepared at The Mantapa">
+              <source src="/media/video-01.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Made fresh</figcaption>
+          </figure>
+          <figure class="gallery-slide gallery-photo-slide is-next" aria-hidden="true">
+            <img src="/media/optimized/photo-02.jpg" alt="The Mantapa sign beneath its thatched canopy" loading="lazy" />
+            <figcaption>The Mantapa sign</figcaption>
+          </figure>
+          <figure class="gallery-slide gallery-video-slide" aria-hidden="true">
+            <video muted playsinline preload="metadata" poster="/media/frames/video-02.mp4.png" aria-label="The Mantapa cafe exterior and interior">
+              <source src="/media/video-02.mp4" type="video/mp4" />
+            </video>
+            <figcaption>Inside the rhythm</figcaption>
+          </figure>
+          <figure class="gallery-slide gallery-photo-slide" aria-hidden="true">
+            <img src="/media/optimized/photo-03.jpg" alt="The Mantapa illuminated at night" loading="lazy" />
+            <figcaption>The Mantapa at night</figcaption>
+          </figure>
+          <figure class="gallery-slide gallery-photo-slide" aria-hidden="true">
+            <img src="/media/optimized/photo-04.jpg" alt="The open courtyard and architectural entrance at The Mantapa" loading="lazy" />
+            <figcaption>The open courtyard</figcaption>
+          </figure>
+        </div>
+        <div class="gallery-controls" aria-label="Gallery slideshow controls" aria-live="polite">
+          <div class="gallery-caption-row">
+            <span class="gallery-media-type" data-gallery-type>VIDEO</span>
+            <span class="gallery-caption" data-gallery-caption>Made fresh</span>
+            <span class="gallery-counter" data-gallery-counter>02 / 06</span>
+          </div>
+          <div class="gallery-controls-row">
+            <span class="gallery-progress" aria-hidden="true"><span data-gallery-progress></span></span>
+            <div class="slideshow-controls">
+              <button type="button" aria-label="Previous slide" data-slide-prev>←</button>
+              <button type="button" aria-label="Next slide" data-slide-next>→</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="founders-note" id="founders" aria-labelledby="founders-title">
+        <div class="section-inner founders-grid">
+          <div class="founders-copy">
+            <p class="eyebrow">A note from us</p>
+            <h2 id="founders-title">Thank you for finding a place in our dream.</h2>
+            <p class="founders-lead">A café can be built in walls and light. It becomes something more when people choose to spend a little of their day inside it.</p>
+            <p>Every cup, every conversation and every moment you share here gives The Mantapa a meaning beyond what we imagined. Thank you for arriving with curiosity, for staying with us, and for becoming part of the place.</p>
+            <p class="founders-signature">With warmth,<br />The two of us</p>
+          </div>
+          <figure class="founders-media">
+            <img src="/media/note-from-us.png" alt="Two people greeting outside The Mantapa cafe" loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <section class="section visit" id="visit" aria-labelledby="visit-title">
+        <div class="section-inner visit-grid">
+          <h2 id="visit-title">Find<br />The Mantapa</h2>
+          <div>
+            <div class="visit-details">
+              <div class="detail-row">
+                <div class="detail-label">Location</div>
+                <div class="detail-value">Bengaluru, Karnataka</div>
+              </div>
+              {site.address && <div class="detail-row"><div class="detail-label">Address</div><div class="detail-value">{site.address}</div></div>}
+              {site.phone && <div class="detail-row"><div class="detail-label">Telephone</div><div class="detail-value"><a href={`tel:${site.phone}`}>{site.phone}</a></div></div>}
+              {site.email && <div class="detail-row"><div class="detail-label">Email</div><div class="detail-value"><a href={`mailto:${site.email}`}>{site.email}</a></div></div>}
+              {whatsappUrl && <div class="detail-row"><div class="detail-label">WhatsApp</div><div class="detail-value"><a href={whatsappUrl} target="_blank" rel="noreferrer">Send an enquiry</a></div></div>}
+              <div class="detail-row">
+                <div class="detail-label">Directions</div>
+                <div class="detail-value"><a href={site.googleMaps} target="_blank" rel="noreferrer">Open in Google Maps</a></div>
+              </div>
+            </div>
+            <div class="map-wrap">
+              <iframe src={mapUrl} title="Map showing The Mantapa location in Bengaluru" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-brand brand-lockup"><img src={site.logo} alt="" width="58" height="58" /><span>The Mantapa</span></div>
+        <div class="footer-links">
+          {site.instagram && <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>}
+          {site.youtube && <a href={site.youtube} target="_blank" rel="noreferrer">YouTube</a>}
+          {site.linkedin && <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+          {site.facebook && <a href={site.facebook} target="_blank" rel="noreferrer">Facebook</a>}
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© {new Date().getFullYear()} The Mantapa</span>
+        <a href={site.googleMaps} target="_blank" rel="noreferrer">Bengaluru, Karnataka</a>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.querySelector('[data-header]');
+      const menuButton = document.querySelector('[data-menu]');
+      const mobileNav = document.querySelector('[data-mobile-nav]');
+
+      const onScroll = () => header?.classList.toggle('is-solid', window.scrollY > 80);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      menuButton?.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        mobileNav?.classList.toggle('is-open', !isOpen);
+      });
+
+      mobileNav?.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          menuButton?.setAttribute('aria-expanded', 'false');
+                mobileNav.classList.remove('is-open');
+          });
+        });
+
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cinemaVideos = document.querySelectorAll<HTMLVideoElement>('.hero-media video, .making-frames video, .atmosphere-film video');
+
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target as HTMLVideoElement;
+            if (entry.isIntersecting) {
+              void video.play().catch(() => undefined);
+            } else {
+              video.pause();
+            }
+          });
+        }, { threshold: 0.35 });
+
+        cinemaVideos.forEach((video) => videoObserver.observe(video));
+      }
+
+      const slideshow = document.querySelector<HTMLElement>('[data-slideshow]');
+      if (slideshow) {
+        const slides = Array.from(slideshow.querySelectorAll<HTMLElement>('.gallery-slide'));
+        const videos = slides.map((slide) => slide.querySelector<HTMLVideoElement>('video'));
+        const captions = slides.map((slide) => slide.querySelector('figcaption')?.textContent?.trim() || slide.querySelector('img')?.alt || '');
+        const activeClassSlide = slides.findIndex((slide) => slide.classList.contains('is-active'));
+        let activeSlide = activeClassSlide >= 0 ? activeClassSlide : 0;
+        let slideshowVisible = false;
+        let photoTimer: number | undefined;
+
+        const playActiveVideo = () => {
+          const video = videos[activeSlide];
+          if (!video) return;
+          void video.play().catch((error: unknown) => {
+            if (error instanceof Error && error.name !== 'AbortError') {
+              console.warn('Gallery video playback could not start.', error);
+            }
+          });
+        };
+
+        const schedulePhotoAdvance = () => {
+          window.clearTimeout(photoTimer);
+          if (!reduceMotion && slideshowVisible && !videos[activeSlide]) {
+            photoTimer = window.setTimeout(() => showSlide(activeSlide + 1), 5000);
+          }
+        };
+
+        const showSlide = (index: number, userInitiated = false) => {
+          const previousVideo = videos[activeSlide];
+          previousVideo?.pause();
+          if (previousVideo && previousVideo.readyState > 0) previousVideo.currentTime = 0;
+          activeSlide = (index + slides.length) % slides.length;
+          slides.forEach((slide, slideIndex) => {
+            const isActive = slideIndex === activeSlide;
+            slide.classList.toggle('is-active', isActive);
+            slide.classList.toggle('is-prev', slideIndex === (activeSlide + slides.length - 1) % slides.length);
+            slide.classList.toggle('is-next', slideIndex === (activeSlide + 1) % slides.length);
+            slide.setAttribute('aria-hidden', String(!isActive));
+          });
+
+          const activeVideo = videos[activeSlide];
+          const caption = document.querySelector<HTMLElement>('[data-gallery-caption]');
+          const type = document.querySelector<HTMLElement>('[data-gallery-type]');
+          const counter = document.querySelector<HTMLElement>('[data-gallery-counter]');
+          const progress = document.querySelector<HTMLElement>('[data-gallery-progress]');
+          if (caption) caption.textContent = captions[activeSlide];
+          if (type) type.textContent = activeVideo ? 'VIDEO' : 'PHOTOGRAPH';
+          if (counter) counter.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+          if (progress) progress.style.width = `${((activeSlide + 1) / slides.length) * 100}%`;
+
+          window.clearTimeout(photoTimer);
+          if (activeVideo && (userInitiated || (slideshowVisible && !reduceMotion))) playActiveVideo();
+          else schedulePhotoAdvance();
+        };
+
+        videos.forEach((video, index) => {
+          video?.addEventListener('ended', () => {
+            if (index === activeSlide && !reduceMotion) showSlide(activeSlide + 1);
+          });
+        });
+
+        showSlide(activeSlide);
+        document.querySelector('[data-slide-prev]')?.addEventListener('click', () => showSlide(activeSlide - 1, true));
+        document.querySelector('[data-slide-next]')?.addEventListener('click', () => showSlide(activeSlide + 1, true));
+        slideshow.addEventListener('keydown', (event) => {
+          if (event.key === 'ArrowLeft') showSlide(activeSlide - 1, true);
+          if (event.key === 'ArrowRight') showSlide(activeSlide + 1, true);
+        });
+
+        if ('IntersectionObserver' in window) {
+          const slideshowObserver = new IntersectionObserver((entries) => {
+            slideshowVisible = entries.some((entry) => entry.isIntersecting);
+            if (slideshowVisible && !reduceMotion) playActiveVideo();
+            else videos[activeSlide]?.pause();
+            if (slideshowVisible) schedulePhotoAdvance();
+            else window.clearTimeout(photoTimer);
+          }, { threshold: 0.2 });
+          slideshowObserver.observe(slideshow);
+        } else if (!reduceMotion) {
+          slideshowVisible = true;
+          playActiveVideo();
+          schedulePhotoAdvance();
+        }
+      }
+
+      const routedSections = Array.from(document.querySelectorAll<HTMLElement>('#story, #making, #gallery, #founders, #visit'));
+      const updateRouteFromScroll = () => {
+        if (window.scrollY < 80) {
+          if (window.location.hash) history.replaceState(null, '', window.location.pathname);
+          return;
+        }
+
+        const triggerLine = window.innerHeight * 0.38;
+        let activeSection: HTMLElement | undefined;
+
+        routedSections.forEach((section) => {
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= triggerLine && rect.bottom > triggerLine) activeSection = section;
+        });
+
+        if (activeSection) {
+          const nextHash = `#${activeSection.id}`;
+          if (window.location.hash !== nextHash) history.replaceState(null, '', nextHash);
+        }
+      };
+
+      updateRouteFromScroll();
+      window.addEventListener('scroll', updateRouteFromScroll, { passive: true });
+    </script>
+  </body>
+</html>
