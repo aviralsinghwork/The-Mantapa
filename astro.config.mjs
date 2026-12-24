@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   site: 'https://aviralsinghwork.github.io',
-  base: command === 'dev' ? '/' : '/The-Mantapa',
-}));
+  base: process.env.NODE_ENV === 'production' ? '/The-Mantapa' : '/',
+});
