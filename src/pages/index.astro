@@ -4,6 +4,7 @@ import { navigation, site } from '../data/site';
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const assetUrl = (path: string) => `${baseUrl}${path.replace(/^\/+/, '')}`;
+const shareImageUrl = new URL(site.shareImage, site.url).href;
 const mapUrl = `https://www.google.com/maps?q=${site.coordinates.lat},${site.coordinates.lng}&z=17&output=embed`;
 const whatsappUrl = site.whatsapp
   ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent("Hi, I'd like to know more about The Mantapa.")}`
@@ -17,39 +18,43 @@ const whatsappUrl = site.whatsapp
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#3d342f" />
     <meta name="color-scheme" content="light" />
-    <title>The Mantapa Cafe, Kaggadasapura | Lights, Beats & Coffee in Bengaluru</title>
-    <meta name="description" content="The Mantapa is a cafe in Kaggadasapura, Bengaluru, shaped by friendship, travel and Indian architectural heritage. Coffee, chai and ice cream with lights and beats." />
-    <meta name="keywords" content="The Mantapa, Mantapa Bengaluru, Mantapa Cafe, cafe in Kaggadasapura, coffee in Kaggadasapura, chai Bengaluru, ice cream Bengaluru, lights beats cafe, cafe near KR Puram, Kallu Mantapa" />
+    <title>The Mantapa Cafe, Kaggadasapura | Lights, Beats &amp; Cafe in Bengaluru</title>
+    <meta name="description" content="Visit The Mantapa Cafe in Kaggadasapura, Bengaluru for coffee, chai and ice cream in a space inspired by traditional Indian architecture." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow" />
-    <meta property="og:title" content="The Mantapa Cafe | A friendship, a journey, a dream" />
-    <meta property="og:description" content="A cafe in Kaggadasapura shaped by friendship, travel and architectural inspiration." />
+    <meta name="geo.region" content="IN-KA" />
+    <meta name="geo.placename" content="Kaggadasapura, Bengaluru" />
+    <link rel="canonical" href={`${site.url}/`} />
+    <meta property="og:url" content={`${site.url}/`} />
+    <meta property="og:title" content="The Mantapa Cafe | Lights..♪ Beats ♪..Cafe" />
+    <meta property="og:description" content="Coffee, chai and ice cream at The Mantapa Cafe in Kaggadasapura, Bengaluru." />
     <meta property="og:type" content="business.business" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:site_name" content="The Mantapa" />
-    <meta property="og:image" content={assetUrl(site.shareImage)} />
+    <meta property="og:image" content={shareImageUrl} />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:alt" content="The Mantapa logo with its pavilion mark and Lights, Beats, Cafe tagline" />
+    <meta property="og:image:alt" content="The Mantapa logo with its pavilion emblem and Lights..♪ Beats ♪..Cafe tagline" />
     <meta property="og:image:width" content="1080" />
     <meta property="og:image:height" content="1080" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="The Mantapa Cafe | Bengaluru" />
-    <meta name="twitter:description" content="A journey, a friendship and a dream brought to life in Kaggadasapura." />
-    <meta name="twitter:image" content={assetUrl(site.shareImage)} />
-    <meta name="twitter:image:alt" content="The Mantapa logo with its pavilion mark and Lights, Beats, Cafe tagline" />
+    <meta name="twitter:title" content="The Mantapa Cafe | Lights..♪ Beats ♪..Cafe" />
+    <meta name="twitter:description" content="Coffee, chai and ice cream at The Mantapa Cafe in Kaggadasapura, Bengaluru." />
+    <meta name="twitter:image" content={shareImageUrl} />
+    <meta name="twitter:image:alt" content="The Mantapa logo with its pavilion emblem and Lights..♪ Beats ♪..Cafe tagline" />
     <link rel="icon" href={assetUrl('/assets/the-mantapa-favicon.png')} type="image/png" sizes="256x256" />
     <link rel="apple-touch-icon" href={assetUrl('/apple-touch-icon.png')} />
     <link rel="manifest" href={assetUrl('/site.webmanifest')} />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
-      '@type': ['CafeOrCoffeeShop', 'LocalBusiness'],
+      '@type': 'CafeOrCoffeeShop',
       name: site.name,
       alternateName: 'The Mantapa Cafe',
-      slogan: 'Lights, Beats, Cafe',
-      description: 'A cafe in Kaggadasapura, Bengaluru shaped by friendship, travel and inspiration from traditional Indian architecture.',
-      image: assetUrl(site.shareImage),
-      logo: assetUrl(site.logo),
+      url: `${site.url}/`,
+      slogan: 'Lights..♪ Beats ♪..Cafe',
+      description: 'Coffee, chai and ice cream at The Mantapa Cafe in Kaggadasapura, Bengaluru, in a space inspired by traditional Indian architecture.',
+      image: [shareImageUrl],
+      logo: new URL(site.logo, site.url).href,
       hasMap: site.googleMaps,
       address: {
         '@type': 'PostalAddress',
@@ -91,7 +96,7 @@ const whatsappUrl = site.whatsapp
         </picture>
         <div class="hero-content">
           <div class="hero-copy">
-            <p class="hero-kicker">Lights · Beats · Cafe</p>
+            <p class="hero-kicker">Lights..♪ Beats ♪..Cafe</p>
             <h1 id="hero-title"><span>The</span><span>Mantapa</span></h1>
           </div>
         </div>

@@ -3,6 +3,6 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://aviralsinghwork.github.io',
+  site: 'https://themantapa.in',
   base: process.env.GITHUB_ACTIONS === 'true' ? '/The-Mantapa' : '/',
 });

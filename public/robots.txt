@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aviralsinghwork.github.io/The-Mantapa/sitemap.xml
+Sitemap: https://themantapa.in/sitemap.xml

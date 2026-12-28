@@ -1,5 +1,6 @@
 export const site = {
   name: 'The Mantapa',
+  url: 'https://themantapa.in',
   city: 'Bengaluru',
   state: 'Karnataka',
   coordinates: {
