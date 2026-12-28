@@ -140,17 +140,23 @@ const whatsappUrl = site.whatsapp
           <p class="gallery-description">Films and photographs from everyday moments at The Mantapa.</p>
         </div>
         <div class="gallery-slideshow" data-slideshow tabindex="0" aria-label="The Mantapa gallery slideshow">
-          <figure class="gallery-slide gallery-photo-slide is-prev" aria-hidden="true">
+          <figure class="gallery-slide gallery-video-slide is-active" aria-hidden="false">
+            <video muted playsinline preload="metadata" controls poster={assetUrl('/media/gallery-mantapa-poster.jpg')} aria-label="The Mantapa cafe, from its interior and food to its exterior" data-manual-play>
+              <source src={assetUrl('/media/gallery-mantapa-hevc.mp4')} type='video/mp4; codecs="hvc1.1.6.L93.B0"' />
+            </video>
+            <figcaption>A real stone mantapa</figcaption>
+          </figure>
+          <figure class="gallery-slide gallery-photo-slide is-next" aria-hidden="true">
             <img src={assetUrl('/media/optimized/photo-01.jpg')} alt="The drinks served at The Mantapa" loading="lazy" />
             <figcaption>The drinks</figcaption>
           </figure>
-          <figure class="gallery-slide gallery-video-slide is-active" aria-hidden="false">
+          <figure class="gallery-slide gallery-video-slide" aria-hidden="true">
             <video muted playsinline preload="metadata" poster={assetUrl('/media/frames/video-01.mp4.png')} aria-label="Coffee being prepared at The Mantapa">
               <source src={assetUrl('/media/video-01.mp4')} type="video/mp4" />
             </video>
             <figcaption>Made fresh</figcaption>
           </figure>
-          <figure class="gallery-slide gallery-photo-slide is-next" aria-hidden="true">
+          <figure class="gallery-slide gallery-photo-slide" aria-hidden="true">
             <img src={assetUrl('/media/optimized/photo-02.jpg')} alt="The Mantapa sign beneath its thatched canopy" loading="lazy" />
             <figcaption>The Mantapa sign</figcaption>
           </figure>
@@ -164,7 +170,7 @@ const whatsappUrl = site.whatsapp
             <img src={assetUrl('/media/optimized/photo-03.jpg')} alt="The Mantapa illuminated at night" loading="lazy" />
             <figcaption>The Mantapa at night</figcaption>
           </figure>
-          <figure class="gallery-slide gallery-photo-slide" aria-hidden="true">
+          <figure class="gallery-slide gallery-photo-slide is-prev" aria-hidden="true">
             <img src={assetUrl('/media/optimized/photo-04.jpg')} alt="The open courtyard and architectural entrance at The Mantapa" loading="lazy" />
             <figcaption>The open courtyard</figcaption>
           </figure>
@@ -172,8 +178,8 @@ const whatsappUrl = site.whatsapp
         <div class="gallery-controls" aria-label="Gallery slideshow controls" aria-live="polite">
           <div class="gallery-caption-row">
             <span class="gallery-media-type" data-gallery-type>VIDEO</span>
-            <span class="gallery-caption" data-gallery-caption>Made fresh</span>
-            <span class="gallery-counter" data-gallery-counter>02 / 06</span>
+            <span class="gallery-caption" data-gallery-caption>A real stone mantapa</span>
+            <span class="gallery-counter" data-gallery-counter>01 / 07</span>
           </div>
           <div class="gallery-controls-row">
             <span class="gallery-progress" aria-hidden="true"><span data-gallery-progress></span></span>
@@ -294,7 +300,7 @@ const whatsappUrl = site.whatsapp
 
         const playActiveVideo = () => {
           const video = videos[activeSlide];
-          if (!video) return;
+          if (!video || video.hasAttribute('data-manual-play')) return;
           void video.play().catch((error: unknown) => {
             if (error instanceof Error && error.name !== 'AbortError') {
               console.warn('Gallery video playback could not start.', error);
